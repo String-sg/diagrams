@@ -49,7 +49,9 @@ describe('release guardrails', () => {
     expect(workflow).toContain('npm run test:ci')
     expect(workflow).toContain('npm run security:audit')
     expect(workflow).toContain('semgrep scan')
-    expect(workflow).toContain('github/codeql-action/analyze@v4')
+    expect(workflow).toMatch(
+      /github\/codeql-action\/analyze@[0-9a-f]{40}\s+#\s+v4(?:\.\d+)*/
+    )
     expect(workflow).toContain('vercel deploy --prebuilt --prod')
     expect(workflow).toContain('Smoke-test the deployed production artifact')
     expect(workflow).toContain('vercel curl "$base_url/" --yes')
